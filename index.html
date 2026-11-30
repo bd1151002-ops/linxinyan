@@ -1,0 +1,1462 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lin Xinyan 林欣妍 | 黎明技術學院 數位多媒體系 (數媒一甲)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka, Quicksand, Noto Sans TC & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'Noto Sans TC', 'Noto Sans Thai', 'sans-serif'],
+            display: ['Fredoka', 'Noto Sans TC', 'Noto Sans Thai', 'sans-serif'],
+          },
+          colors: {
+            sage: '#8EAAB0',
+            sageLight: '#DCE6E8',
+            cream: '#FBF9F1',
+            butter: '#EEF0C4',
+            leaf: '#356A36',
+            pinkSoft: '#F4B8C1',
+            lavender: '#B8A4E3',
+            lavenderLight: '#EFE9FA',
+            violetDeep: '#6B4E9B',
+            skyBird: '#3C9AB8',
+            latte: '#926C4E',
+            cocoa: '#4E3B31',
+          },
+          boxShadow: {
+            kawaii: '0 14px 34px -8px rgba(142, 170, 176, 0.35)',
+            card: '0 8px 24px -6px rgba(78, 59, 49, 0.11)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF9F1;
+      background-image:
+        radial-gradient(#B8A4E3 1.4px, transparent 1.4px),
+        radial-gradient(#8EAAB0 1.4px, #FBF9F1 1.4px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px;
+      color: #4E3B31;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-wiggle {
+      animation: wiggle 2.8s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF9F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8A4E3;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-8 sm:px-6 flex flex-col items-center selection:bg-lavenderLight selection:text-violetDeep">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+    <div class="bg-cocoa text-cream px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-sm font-bold border-2 border-lavender">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">已複製到剪貼簿！</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-5xl space-y-8 pb-10">
+
+    <!-- STICKY TOP NAVIGATION & 3-LANGUAGE SWITCHER BAR -->
+    <header class="sticky top-3 z-40 flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 rounded-3xl shadow-kawaii border-2 border-lavenderLight">
+      <!-- School Brand -->
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-gradient-to-br from-lavender to-sage text-white font-display font-bold text-sm shadow-sm shrink-0">
+          LM
+        </span>
+        <div>
+          <span data-i18n="topSchool" class="text-xs sm:text-sm font-bold text-cocoa block leading-tight">黎明技術學院 · 數位多媒體系</span>
+          <span data-i18n="topClass" class="text-[11px] font-bold text-violetDeep block">數媒一甲 · Digital Multimedia Design</span>
+        </div>
+      </div>
+
+      <!-- Right Controls: 3-Language Switcher + Download -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center bg-cream p-1 rounded-2xl border-2 border-lavenderLight shadow-inner" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="zh" onclick="setLanguage('zh')" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-violetDeep text-white shadow-xs">
+            🇹🇼 繁體中文
+          </button>
+          <button type="button" data-lang="th" onclick="setLanguage('th')" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-cocoa/80 hover:text-cocoa">
+            🇹🇭 ภาษาไทย
+          </button>
+          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-cocoa/80 hover:text-cocoa">
+            🇺🇸 English
+          </button>
+        </div>
+
+        <button type="button" onclick="exportStandaloneHTML()" class="px-3.5 py-2 rounded-2xl bg-violetDeep hover:bg-[#593e85] text-white text-xs font-bold transition active:scale-95 flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <span>💾</span>
+          <span data-i18n="btnDownloadShort">下載網頁檔</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- DIGITAL BUSINESS CARD HERO SECTION -->
+    <section class="relative bg-white/95 backdrop-blur-md rounded-[2.25rem] shadow-kawaii border-4 border-white overflow-hidden">
+      <!-- Pastel Gradient Banner -->
+      <div class="h-36 sm:h-40 bg-gradient-to-r from-[#8EAAB0] via-[#B8A4E3] to-[#F4B8C1] relative overflow-hidden">
+        <div class="absolute top-4 left-8 w-14 h-14 rounded-full bg-white/20 animate-float"></div>
+        <div class="absolute bottom-3 right-14 w-16 h-16 rounded-full bg-butter/30 animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute top-6 right-1/3 w-7 h-7 rotate-45 rounded-lg bg-white/25"></div>
+
+        <!-- Top Right Status Pill -->
+        <div class="absolute top-4 right-4 sm:top-5 sm:right-6 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full shadow-sm flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-violetDeep animate-pulse"></span>
+          <span data-i18n="cardBadge" class="text-xs font-extrabold text-cocoa tracking-wide">數媒一甲 · 穿搭、微電影與AI創作</span>
+        </div>
+      </div>
+
+      <!-- Card Main Content -->
+      <div class="px-5 pb-8 sm:px-10 sm:pb-10">
+        <div class="flex flex-col md:flex-row items-center md:items-end gap-6 -mt-20 sm:-mt-24 relative z-10">
+
+          <!-- CIRCULAR PROFILE AVATAR FRAME (Easy One-Tap Selfie Upload) -->
+          <div class="relative group shrink-0 flex flex-col items-center">
+            <label for="avatarUploadInput" class="block cursor-pointer" title="點擊放上自己的照片">
+              <div id="avatarFrame" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-lavenderLight to-pinkSoft/40 border-[6px] border-white shadow-xl overflow-hidden flex items-center justify-center relative transition-transform duration-300 group-hover:scale-[1.03]">
+                <!-- Cute Illustrated Placeholder -->
+                <div id="defaultAvatarPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#EFE9FA] via-[#FBF9F1] to-[#FCE4EC]">
+                  <svg viewBox="0 0 100 100" class="w-20 h-20 mb-1" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="44" fill="#FFFFFF"/>
+                    <!-- Cute Girl Portrait Silhouette -->
+                    <path d="M24 62 C24 30, 76 30, 76 62 L80 86 L20 86 Z" fill="#4E3B31"/>
+                    <circle cx="50" cy="52" r="21" fill="#FDE6D8"/>
+                    <!-- Bangs & Cap -->
+                    <path d="M28 46 C28 28, 72 28, 72 46 C64 42, 56 44, 50 40 C44 44, 36 42, 28 46 Z" fill="#4E3B31"/>
+                    <path d="M27 36 C30 22, 70 22, 73 36 L82 39 L26 39 Z" fill="#2A2B30"/>
+                    <!-- Cute Eyes & Blush -->
+                    <circle cx="42" cy="53" r="2.6" fill="#2A2B30"/>
+                    <circle cx="58" cy="53" r="2.6" fill="#2A2B30"/>
+                    <ellipse cx="37" cy="58" rx="4" ry="2.2" fill="#F4B8C1" opacity="0.8"/>
+                    <ellipse cx="63" cy="58" rx="4" ry="2.2" fill="#F4B8C1" opacity="0.8"/>
+                    <path d="M46 61 Q50 65 54 61" stroke="#C45B6C" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  </svg>
+                  <span data-i18n="avatarPlaceholderSub" class="text-[11px] font-bold text-violetDeep">點擊放上自拍照</span>
+                </div>
+
+                <!-- Real Uploaded Portrait Image -->
+                <img id="customAvatarImg" src="images/myphoto.jpeg" class="hidden w-full h-full object-cover object-top" />
+              </div>
+            </label>
+
+            <!-- Clear Upload Button Right Below Avatar -->
+            <label for="avatarUploadInput" class="mt-2.5 bg-violetDeep hover:bg-[#593e85] text-white font-bold text-xs px-4 py-2 rounded-full border-2 border-white shadow-md cursor-pointer flex items-center gap-1.5 transition transform hover:scale-105 active:scale-95">
+              <span>📸</span>
+              <span data-i18n="btnChangeAvatar">換成我的照片 / เปลี่ยนรูปโปรไฟล์</span>
+            </label>
+            <input type="file" id="avatarUploadInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </div>
+
+          <!-- Name, Department & Interest Badges -->
+          <div class="flex-1 text-center md:text-left space-y-2.5 pb-1">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span data-i18n="tagFashion" class="px-3 py-1 rounded-full bg-lavenderLight text-violetDeep text-xs font-extrabold border border-lavender/40">
+                👗 熱愛穿搭 · OOTD Styling
+              </span>
+              <span data-i18n="tagFilm" class="px-3 py-1 rounded-full bg-pinkSoft/40 text-cocoa text-xs font-extrabold border border-pinkSoft/60">
+                🎬 微電影與 AI 短片 · Film & AI
+              </span>
+              <span data-i18n="tagArt" class="px-3 py-1 rounded-full bg-butter text-leaf text-xs font-extrabold border border-leaf/20">
+                🎨 平面繪圖 · 2D Illustration
+              </span>
+            </div>
+
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-cocoa tracking-tight">
+                林欣妍 <span class="text-violetDeep font-semibold text-xl sm:text-2xl">Lin Xinyan · Lalana</span>
+              </h1>
+              <p data-i18n="schoolFull" class="text-sm sm:text-base font-bold text-latte mt-1">
+                黎明技術學院 · 數位多媒體系（數媒一甲）
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Self-Introduction Box -->
+        <div class="mt-6 bg-cream rounded-3xl p-5 sm:p-6 border-2 border-lavenderLight relative">
+          <span data-i18n="aboutBadge" class="absolute -top-3 left-5 bg-violetDeep text-white text-[11px] font-bold px-3.5 py-0.5 rounded-full shadow-xs">
+            About Me · 關於我
+          </span>
+          <p data-i18n="bioText" class="text-sm sm:text-[15px] leading-relaxed text-cocoa/90 font-medium">
+            哈囉！我是就讀於黎明技術學院 數位多媒體系（數媒一甲）的林欣妍（Lalana）💜。我平時超愛研究日常穿搭（OOTD），在泰國高中時期的興趣是執導與拍攝微電影；來到台灣讀大學後，除了在「平面繪圖」課堂創作插畫，也在「產業論壇」課程中設計原創動漫角色（REN & HARU）並製作 AI 動畫短片 ✨
+          </p>
+        </div>
+
+        <!-- Contact Chips Row (School, Instagram @weilnak, LINE weilweil_) -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- School Chip -->
+          <button type="button" onclick="copyText(getTranslation('deptCopyValue'), getTranslation('deptCopied'))" class="group flex items-center gap-3 p-3.5 rounded-2xl bg-sageLight/45 hover:bg-sageLight/80 border-2 border-transparent hover:border-sage transition text-left cursor-pointer active:scale-[0.99]">
+            <div class="w-11 h-11 rounded-2xl bg-sage text-white flex items-center justify-center text-lg shrink-0 group-hover:rotate-6 transition shadow-xs">
+              🏫
+            </div>
+            <div class="min-w-0 flex-1">
+              <div data-i18n="labelDept" class="text-[11px] font-bold text-sage uppercase">系所班級 · Department</div>
+              <div data-i18n="valueDept" class="text-sm font-bold text-cocoa truncate">黎明技術學院 · 數位多媒體系（數媒一甲）</div>
+            </div>
+            <span data-i18n="btnCopy" class="text-xs text-sage font-bold opacity-75 group-hover:opacity-100">複製</span>
+          </button>
+
+          <!-- Instagram Chip: @weilnak -->
+          <div class="group flex items-center gap-3 p-3.5 rounded-2xl bg-pinkSoft/25 hover:bg-pinkSoft/45 border-2 border-transparent hover:border-pinkSoft transition">
+            <a href="https://instagram.com/weilnak" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center text-lg shrink-0 group-hover:rotate-6 transition shadow-xs" title="Open Instagram @weilnak">
+              📷
+            </a>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold text-[#c45b6c] uppercase">Instagram · IG</div>
+              <a href="https://instagram.com/weilnak" target="_blank" rel="noopener noreferrer" class="text-sm font-extrabold text-cocoa hover:text-[#c45b6c] underline decoration-pinkSoft decoration-2 underline-offset-2 truncate block">
+                @weilnak
+              </a>
+            </div>
+            <button type="button" onclick="copyText('weilnak', getTranslation('igCopied'))" data-i18n="btnCopy" class="px-2.5 py-1 rounded-xl bg-white/85 hover:bg-white text-xs text-[#c45b6c] font-bold shadow-2xs cursor-pointer transition">
+              複製
+            </button>
+          </div>
+
+          <!-- LINE ID Chip: weilweil_ -->
+          <button type="button" onclick="copyText('weilweil_', getTranslation('lineCopied'))" class="group flex items-center gap-3 p-3.5 rounded-2xl bg-butter/65 hover:bg-butter border-2 border-transparent hover:border-leaf/40 transition text-left cursor-pointer active:scale-[0.99]">
+            <div class="w-11 h-11 rounded-2xl bg-[#06C755] text-white flex items-center justify-center font-display font-bold text-xs shrink-0 group-hover:rotate-6 transition shadow-xs">
+              LINE
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold text-leaf uppercase">LINE ID · Add Friend</div>
+              <div class="text-sm font-extrabold text-cocoa truncate">weilweil_</div>
+            </div>
+            <span data-i18n="btnCopy" class="text-xs text-leaf font-bold opacity-75 group-hover:opacity-100">複製</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: MY OOTD LOOKBOOK (日常穿搭風格) -->
+    <!-- ========================================== -->
+    <section class="space-y-5">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-11 h-11 rounded-2xl bg-lavender text-white flex items-center justify-center text-xl shadow-sm border-2 border-white animate-wiggle shrink-0">
+          👗
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 data-i18n="fashionSectionTitle" class="font-display text-2xl font-bold text-cocoa">日常穿搭風格誌</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-violetDeep text-white text-xs font-bold">My OOTD Lookbook</span>
+          </div>
+          <p data-i18n="fashionSectionSub" class="text-xs sm:text-sm font-semibold text-latte">
+            記錄我平時最愛的甜酷街頭、針織層次與日系復古穿搭（點擊卡片上的「換圖 / ใส่รูปชุด」可放上你的實穿照片！）
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 OOTD Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- OOTD 1: Purple Y2K Street Style -->
+        <article class="group bg-white rounded-[2rem] p-3.5 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-[#EDE7F6] to-[#DCE6E8] cursor-pointer" onclick="openModal('ootd', 1)">
+            <div id="ootd1Svg" class="w-full h-full">
+              <svg viewBox="0 0 240 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="320" fill="#EDE7F6"/>
+                <circle cx="195" cy="50" r="35" fill="#B8A4E3" opacity="0.25"/>
+                <circle cx="45" cy="270" r="45" fill="#8EAAB0" opacity="0.2"/>
+                <text x="16" y="28" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#6B4E9B">LOOK 01 · Y2K</text>
+                <!-- Cap & Oval Sunglasses Illustration -->
+                <g transform="translate(65, 42)">
+                  <path d="M22 36 C22 14, 88 14, 88 36 L104 42 L18 42 Z" fill="#1E1E24"/>
+                  <circle cx="55" cy="58" r="24" fill="#FDE6D8"/>
+                  <ellipse cx="45" cy="56" rx="10" ry="6" fill="#111115"/>
+                  <ellipse cx="67" cy="56" rx="10" ry="6" fill="#111115"/>
+                  <line x1="55" y1="56" x2="57" y2="56" stroke="#111115" stroke-width="2"/>
+                </g>
+                <!-- Purple Ribbed Tank Top -->
+                <path d="M84 128 L94 128 L98 145 L142 145 L146 128 L156 128 L162 198 L78 198 Z" fill="#5E2D8C"/>
+                <!-- Wide Denim Jeans -->
+                <path d="M78 198 L162 198 L170 292 L124 292 L120 228 L116 292 L70 292 Z" fill="#2E527A"/>
+                <!-- Color Swatches -->
+                <circle cx="102" cy="306" r="5" fill="#5E2D8C"/>
+                <circle cx="120" cy="306" r="5" fill="#2E527A"/>
+                <circle cx="138" cy="306" r="5" fill="#1E1E24"/>
+              </svg>
+            </div>
+            <img id="ootd1Img" src="images/LOOK1.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-violetDeep bg-lavenderLight px-2.5 py-0.5 rounded-full">Y2K Street</span>
+                <label for="ootd1Upload" class="text-[11px] font-bold text-cocoa/80 hover:text-violetDeep cursor-pointer bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  📁 <span data-i18n="btnSwapOutfit">換圖 / ใส่รูปชุด</span>
+                </label>
+                <input type="file" id="ootd1Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ootd', 1)" />
+              </div>
+              <h3 data-i18n="ootd1Title" class="font-display text-base font-bold text-cocoa mt-2">甜酷紫羅蘭街頭風</h3>
+              <p data-i18n="ootd1Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                紫色針織背心搭配高腰牛仔寬褲，戴上黑色棒球帽與復古墨鏡，展現率性又有態度的 Y2K 街頭感。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- OOTD 2: Striped Hoodie & Plaid Skirt -->
+        <article class="group bg-white rounded-[2rem] p-3.5 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-[#E5ECD8] to-[#E6E2F0] cursor-pointer" onclick="openModal('ootd', 2)">
+            <div id="ootd2Svg" class="w-full h-full">
+              <svg viewBox="0 0 240 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="320" fill="#E8EFE0"/>
+                <text x="16" y="28" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#356A36">LOOK 02 · LAYER</text>
+                <!-- Knit Hoodie -->
+                <path d="M84 68 C84 44, 156 44, 156 68 L168 184 L72 184 Z" fill="#6F824E"/>
+                <rect x="78" y="88" width="84" height="8" fill="#252822"/>
+                <rect x="76" y="112" width="88" height="8" fill="#252822"/>
+                <rect x="74" y="136" width="92" height="8" fill="#252822"/>
+                <rect x="73" y="160" width="94" height="8" fill="#252822"/>
+                <!-- Plaid Mini Skirt -->
+                <path d="M82 184 L158 184 L168 242 L72 242 Z" fill="#4B526E"/>
+                <line x1="76" y1="204" x2="164" y2="204" stroke="#E2E8F0" stroke-width="3" opacity="0.6"/>
+                <line x1="74" y1="224" x2="166" y2="224" stroke="#E2E8F0" stroke-width="3" opacity="0.6"/>
+                <line x1="104" y1="184" x2="100" y2="242" stroke="#E2E8F0" stroke-width="3" opacity="0.6"/>
+                <line x1="136" y1="184" x2="140" y2="242" stroke="#E2E8F0" stroke-width="3" opacity="0.6"/>
+                <!-- Mary Jane Shoes -->
+                <rect x="96" y="242" width="12" height="42" fill="#5D848C"/>
+                <rect x="132" y="242" width="12" height="42" fill="#5D848C"/>
+                <ellipse cx="100" cy="288" rx="14" ry="7" fill="#1E1E22"/>
+                <ellipse cx="140" cy="288" rx="14" ry="7" fill="#1E1E22"/>
+              </svg>
+            </div>
+            <img id="ootd2Img" src="images/LOOK2 .jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-leaf bg-butter px-2.5 py-0.5 rounded-full">Fairy Grunge</span>
+                <label for="ootd2Upload" class="text-[11px] font-bold text-cocoa/80 hover:text-leaf cursor-pointer bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  📁 <span data-i18n="btnSwapOutfit">換圖 / ใส่รูปชุด</span>
+                </label>
+                <input type="file" id="ootd2Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ootd', 2)" />
+              </div>
+              <h3 data-i18n="ootd2Title" class="font-display text-base font-bold text-cocoa mt-2">森系條紋針織格紋搭</h3>
+              <p data-i18n="ootd2Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                綠黑條紋連帽針織外套搭配深藍格紋短裙與復古瑪莉珍鞋，層次感十足又帶點俏皮日系氛圍。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- OOTD 3: Skirt-Over-Jeans Layering -->
+        <article class="group bg-white rounded-[2rem] p-3.5 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-[#E3E7EC] to-[#D6E8EC] cursor-pointer" onclick="openModal('ootd', 3)">
+            <div id="ootd3Svg" class="w-full h-full">
+              <svg viewBox="0 0 240 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="320" fill="#E6ECF0"/>
+                <text x="16" y="28" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#3C9AB8">LOOK 03 · MIX</text>
+                <!-- Dark Graphic Tee -->
+                <path d="M72 82 L168 82 L182 118 L158 124 L154 176 L86 176 L82 124 L58 118 Z" fill="#232529"/>
+                <text x="120" y="132" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#CBD5E1">GRAPHIC</text>
+                <!-- Striped Pleated Skirt Layer -->
+                <path d="M84 176 L156 176 L168 226 L72 226 Z" fill="#1E2024"/>
+                <line x1="96" y1="176" x2="90" y2="226" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="112" y1="176" x2="108" y2="226" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="128" y1="176" x2="132" y2="226" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="144" y1="176" x2="150" y2="226" stroke="#FFFFFF" stroke-width="2"/>
+                <!-- Jeans Underneath -->
+                <path d="M82 226 L158 226 L164 294 L124 294 L120 246 L116 294 L76 294 Z" fill="#8C9AA8"/>
+              </svg>
+            </div>
+            <img id="ootd3Img" src="images/LOOK3.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-skyBird bg-skyBird/15 px-2.5 py-0.5 rounded-full">Skirt × Jeans</span>
+                <label for="ootd3Upload" class="text-[11px] font-bold text-cocoa/80 hover:text-skyBird cursor-pointer bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  📁 <span data-i18n="btnSwapOutfit">換圖 / ใส่รูปชุด</span>
+                </label>
+                <input type="file" id="ootd3Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ootd', 3)" />
+              </div>
+              <h3 data-i18n="ootd3Title" class="font-display text-base font-bold text-cocoa mt-2">個性黑白裙褲疊穿風</h3>
+              <p data-i18n="ootd3Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                暗黑印花短袖搭配黑白條紋百褶裙疊穿在牛仔褲外，打造前衛又帥氣的個性街頭層次比例。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- OOTD 4: Sweet Cottagecore Plaid & Bow -->
+        <article class="group bg-white rounded-[2rem] p-3.5 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-[#FCE8EC] to-[#E5ECE6] cursor-pointer" onclick="openModal('ootd', 4)">
+            <div id="ootd4Svg" class="w-full h-full">
+              <svg viewBox="0 0 240 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="320" fill="#FCE8EC"/>
+                <text x="16" y="28" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#C45B6C">LOOK 04 · SWEET</text>
+                <!-- Gingham Peplum Camisole with Bow -->
+                <line x1="94" y1="74" x2="94" y2="96" stroke="#242625" stroke-width="3"/>
+                <line x1="146" y1="74" x2="146" y2="96" stroke="#242625" stroke-width="3"/>
+                <path d="M86 96 L154 96 L166 168 L74 168 Z" fill="#363938"/>
+                <line x1="82" y1="118" x2="158" y2="118" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+                <line x1="78" y1="142" x2="162" y2="142" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+                <!-- Cute Bow Detail -->
+                <polygon points="120,114 106,106 106,122" fill="#F4B8C1"/>
+                <polygon points="120,114 134,106 134,122" fill="#F4B8C1"/>
+                <circle cx="120" cy="114" r="4" fill="#FFFFFF"/>
+                <!-- Polka Dot Long Skirt -->
+                <path d="M82 168 L158 168 L174 274 L66 274 Z" fill="#232524"/>
+                <circle cx="102" cy="194" r="2.2" fill="#FFFFFF"/>
+                <circle cx="136" cy="198" r="2.2" fill="#FFFFFF"/>
+                <circle cx="94" cy="226" r="2.2" fill="#FFFFFF"/>
+                <circle cx="122" cy="232" r="2.2" fill="#FFFFFF"/>
+                <circle cx="148" cy="224" r="2.2" fill="#FFFFFF"/>
+                <circle cx="106" cy="256" r="2.2" fill="#FFFFFF"/>
+                <circle cx="138" cy="254" r="2.2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <img id="ootd4Img" src="images.LOOK4.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-[#c45b6c] bg-pinkSoft/35 px-2.5 py-0.5 rounded-full">Sweet Cottagecore</span>
+                <label for="ootd4Upload" class="text-[11px] font-bold text-cocoa/80 hover:text-[#c45b6c] cursor-pointer bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  📁 <span data-i18n="btnSwapOutfit">換圖 / ใส่รูปชุด</span>
+                </label>
+                <input type="file" id="ootd4Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ootd', 4)" />
+              </div>
+              <h3 data-i18n="ootd4Title" class="font-display text-base font-bold text-cocoa mt-2">日系格紋蝴蝶結甜美風</h3>
+              <p data-i18n="ootd4Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                黑白格紋蝴蝶結吊帶上衣搭配圓點長裙，穿出溫柔又俏皮的日系田園少女感。
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: HIGH SCHOOL SHORT FILMS (泰國高中短片創作) -->
+    <!-- ========================================== -->
+    <section class="space-y-5">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-11 h-11 rounded-2xl bg-skyBird text-white flex items-center justify-center text-xl shadow-sm border-2 border-white animate-wiggle shrink-0">
+          🎬
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 data-i18n="filmSectionTitle" class="font-display text-2xl font-bold text-cocoa">高中短片創作 — 泰國時期</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-pinkSoft text-cocoa text-xs font-bold">High School Short Films</span>
+          </div>
+          <p data-i18n="filmSectionSub" class="text-xs sm:text-sm font-semibold text-latte">
+            在泰國就讀高中時的課餘興趣是拍攝微電影短片，曾擔任導演與編劇創作青春故事
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 Movie Poster Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+        <!-- FILM 1: HOPE เพียงได้พบ...เธออีกครั้ง (2024) -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-[#2E3A36] cursor-pointer" onclick="openModal('film', 1)">
+            <div id="film1Svg" class="w-full h-full">
+              <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="hopeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#354B45"/>
+                    <stop offset="55%" stop-color="#53685E"/>
+                    <stop offset="100%" stop-color="#1E2623"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="400" fill="url(#hopeGrad)"/>
+                <rect x="215" y="0" width="85" height="34" fill="#0EA5E9" opacity="0.85"/>
+                <text x="234" y="21" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Nestle</text>
+                <text x="150" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="54" fill="#FFFFFF" letter-spacing="3">HOPE</text>
+                <text x="150" y="112" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-weight="600" font-size="13" fill="#EEF0C4">เพียงได้พบ...เธออีกครั้ง</text>
+                <text x="150" y="130" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#E2E8F0">“พริ้มยังมองว่าดวงตาเราสวยอยู่หรือเปล่า”</text>
+                <!-- Boy in Green-White Striped Tee -->
+                <g transform="translate(38, 152)">
+                  <path d="M12 75 C12 52, 78 52, 78 75 L84 185 L6 185 Z" fill="#F8FAFC"/>
+                  <rect x="10" y="84" width="70" height="14" fill="#1E6B43"/>
+                  <rect x="8" y="114" width="74" height="14" fill="#1E6B43"/>
+                  <rect x="7" y="144" width="76" height="14" fill="#1E6B43"/>
+                  <circle cx="45" cy="34" r="22" fill="#E8C2A8"/>
+                  <path d="M22 32 C22 12, 34 8, 46 8 C58 8, 68 14, 67 30 L52 24 L26 26 Z" fill="#1E1E22"/>
+                </g>
+                <!-- Girl holding Watermelon Popsicle -->
+                <g transform="translate(166, 174)">
+                  <path d="M12 68 C12 48, 76 48, 76 68 L82 164 L6 164 Z" fill="#D8C3B0"/>
+                  <circle cx="42" cy="30" r="20" fill="#ECC8B0"/>
+                  <path d="M21 32 C21 12, 32 8, 42 8 C54 8, 64 14, 63 34 L56 24 L28 24 Z" fill="#232020"/>
+                  <polygon points="8,76 22,76 15,60" fill="#F43F5E"/>
+                  <rect x="8" y="76" width="14" height="3.5" fill="#22C55E"/>
+                </g>
+                <text x="150" y="346" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" fill="#F8FAFC">ON 7 FEBRUARY 2024</text>
+                <text x="150" y="364" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="11" fill="#EEF0C4">DIRECTED BY LALANA DAMRONGKITUDOM</text>
+                <text x="150" y="382" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#CBD5E1">NKNITADECLUB PRESENTS · WRITTEN &amp; DIRECTED BY LALANA</text>
+              </svg>
+            </div>
+            <img id="film1Img" src="images/Hope.jpeg" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="film1Tag" class="text-[11px] font-extrabold text-[#c45b6c] bg-pinkSoft/35 px-2.5 py-0.5 rounded-full">NKNITADECLUB · 導演 / 編劇</span>
+                <label for="film1Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="film1Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'film', 1)" />
+              </div>
+              <h3 data-i18n="film1Title" class="font-display text-lg font-bold text-cocoa mt-2">HOPE เพียงได้พบ...เธออีกครั้ง (2024)</h3>
+              <p data-i18n="film1Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                由 Lalana Damrongkitudom 擔任導演與編劇（NKNITADECLUB 出品），以懷舊雜貨店與西瓜冰棒訴說重逢與青春心願。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- FILM 2: Eternal Film -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[3/4] w-full rounded-[1.5rem] overflow-hidden bg-[#5B7A8C] cursor-pointer" onclick="openModal('film', 2)">
+            <div id="film2Svg" class="w-full h-full">
+              <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="eternalGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#87B5C9"/>
+                    <stop offset="50%" stop-color="#6B8E78"/>
+                    <stop offset="100%" stop-color="#2D3748"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="400" fill="url(#eternalGrad)"/>
+                <text x="150" y="54" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="6.5" fill="#EEF0C4">STUDENT 5.6 TEAM · SCI-FI &amp; FRIENDSHIP DRAMA</text>
+                <!-- School Building & Basketball Hoop -->
+                <rect x="102" y="72" width="114" height="72" rx="3" fill="#F8FAFC" stroke="#2D7A6E" stroke-width="4"/>
+                <rect x="136" y="102" width="46" height="32" fill="none" stroke="#E11D48" stroke-width="2.5"/>
+                <ellipse cx="159" cy="136" rx="16" ry="4" fill="none" stroke="#F43F5E" stroke-width="2.5"/>
+                <!-- Student Back View with Brown Ribbon -->
+                <g transform="translate(116, 178)">
+                  <path d="M8 104 C14 78, 126 78, 132 104 L144 222 L-4 222 Z" fill="#E2E8F0"/>
+                  <circle cx="70" cy="48" r="36" fill="#232528"/>
+                  <path d="M74 68 L92 175 L66 175 Z" fill="#1E2022"/>
+                  <path d="M58 64 Q72 56 88 66 L80 76 L64 74 Z" fill="#7C5345"/>
+                </g>
+                <text x="150" y="268" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" fill="#FFFFFF">Eternal Film</text>
+                <text x="150" y="294" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="10.5" fill="#F8FAFC" letter-spacing="1.2">WE’LL BE FRIENDS LIKE ETERNAL FLAMES</text>
+                <text x="150" y="336" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="10.5" fill="#EEF0C4">DIRECTED BY LALANA DAMRONGKITUDOM</text>
+                <text x="150" y="366" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#CBD5E1">STUDENT 5.6 TEAM PRESENT · WRITTEN &amp; DIRECTED BY LALANA</text>
+              </svg>
+            </div>
+            <img id="film2Img" src="Eternal.jpeg"hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="film2Tag" class="text-[11px] font-extrabold text-skyBird bg-skyBird/15 px-2.5 py-0.5 rounded-full">Student 5.6 Team · 奇幻友情</span>
+                <label for="film2Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="film2Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'film', 2)" />
+              </div>
+              <h3 data-i18n="film2Title" class="font-display text-lg font-bold text-cocoa mt-2">Eternal Film · 永恆的友情火焰</h3>
+              <p data-i18n="film2Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                「We'll Be Friends Like Eternal Flames」——與高中團隊 Student 5.6 共同打造的奇幻友情微電影，記錄泰國校園籃球場下的青春羈絆。
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: AI VIDEO & CHARACTER DESIGN — 產業論壇 COURSE -->
+    <!-- ========================================== -->
+    <section class="space-y-5">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-11 h-11 rounded-2xl bg-violetDeep text-white flex items-center justify-center text-xl shadow-sm border-2 border-white animate-wiggle shrink-0">
+          🤖
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 data-i18n="aiSectionTitle" class="font-display text-2xl font-bold text-cocoa">AI 角色設計與短片創作 — 產業論壇</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-lavender text-cocoa text-xs font-extrabold">AI Character & Short Video</span>
+          </div>
+          <p data-i18n="aiSectionSub" class="text-xs sm:text-sm font-semibold text-latte">
+            來到台灣就讀黎明技術學院後，於「產業論壇」課堂設計原創動漫角色設定稿並製作 AI 動畫短片
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 AI Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- AI 1: Character A — REN -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[16/10] w-full rounded-[1.35rem] overflow-hidden bg-[#F4F6FA] border border-sageLight cursor-pointer" onclick="openModal('ai', 1)">
+            <div id="ai1Svg" class="w-full h-full">
+              <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" fill="#F8FAFC"/>
+                <text x="14" y="22" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#1E293B">REN - CHARACTER DESIGN SHEET</text>
+                <line x1="14" y1="26" x2="195" y2="26" stroke="#1E293B" stroke-width="1.2"/>
+                <text x="14" y="37" font-family="sans-serif" font-size="8" fill="#64748B">Character A (REN) · Stoic Young Master</text>
+                <!-- Full Body Young Master -->
+                <g transform="translate(106, 34)">
+                  <rect x="14" y="96" width="8" height="34" fill="#64748B"/>
+                  <rect x="26" y="96" width="8" height="34" fill="#64748B"/>
+                  <path d="M8 44 L40 44 L44 96 L4 96 Z" fill="#1E3A5F"/>
+                  <polygon points="24,44 17,68 31,68" fill="#FFFFFF"/>
+                  <polygon points="24,48 20,45 20,51" fill="#0F172A"/>
+                  <polygon points="24,48 28,45 28,51" fill="#0F172A"/>
+                  <circle cx="24" cy="28" r="13" fill="#FDE6D8"/>
+                  <path d="M10 34 C10 14, 18 10, 24 10 C30 10, 38 14, 38 34 L34 44 L31 24 L24 18 L17 24 L14 44 Z" fill="#F3E2A9"/>
+                </g>
+                <!-- Headshot -->
+                <g transform="translate(215, 48)">
+                  <circle cx="30" cy="30" r="22" fill="#FDE6D8"/>
+                  <path d="M8 38 C8 12, 18 6, 30 6 C42 6, 52 12, 52 38 L46 52 L41 24 L30 16 L19 24 L14 52 Z" fill="#F3E2A9"/>
+                  <circle cx="23" cy="31" r="2.2" fill="#475569"/>
+                  <circle cx="37" cy="31" r="2.2" fill="#475569"/>
+                  <line x1="26" y1="40" x2="34" y2="40" stroke="#94A3B8" stroke-width="1.5"/>
+                </g>
+              </svg>
+            </div>
+            <img id="ai1Img" src="images/AIREN.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="ai1Tag" class="text-[11px] font-extrabold text-[#24344D] bg-[#DCE4F0] px-2.5 py-0.5 rounded-full">產業論壇 · 角色 A</span>
+                <label for="ai1Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="ai1Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ai', 1)" />
+              </div>
+              <h3 data-i18n="ai1Title" class="font-display text-lg font-bold text-cocoa mt-2">Character A — REN 設定稿</h3>
+              <p data-i18n="ai1Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                冷靜優雅的貴族學院少爺「REN」角色設定圖，包含金髮及肩造型、深藍西裝背心與多角度表情細節。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI 2: Character B — HARU -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[16/10] w-full rounded-[1.35rem] overflow-hidden bg-[#F4F8F5] border border-sageLight cursor-pointer" onclick="openModal('ai', 2)">
+            <div id="ai2Svg" class="w-full h-full">
+              <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" fill="#F8FAFC"/>
+                <text x="14" y="22" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#1E293B">HARU - CHARACTER DESIGN SHEET</text>
+                <line x1="14" y1="26" x2="202" y2="26" stroke="#1E293B" stroke-width="1.2"/>
+                <text x="14" y="37" font-family="sans-serif" font-size="8" fill="#64748B">Character B (HARU) · Cheerful Casual &amp; Formal</text>
+                <!-- Formal Outfit -->
+                <g transform="translate(84, 34)">
+                  <rect x="13" y="94" width="7" height="32" fill="#475569"/>
+                  <rect x="24" y="94" width="7" height="32" fill="#475569"/>
+                  <path d="M8 44 L36 44 L40 94 L4 94 Z" fill="#1E3A5F"/>
+                  <circle cx="22" cy="28" r="12" fill="#F6D0B8"/>
+                  <path d="M8 28 C8 14, 16 10, 22 10 C28 10, 36 14, 36 28 L32 22 L12 22 Z" fill="#3B2E25"/>
+                </g>
+                <!-- Casual Pizza Club Tee -->
+                <g transform="translate(154, 34)">
+                  <rect x="14" y="94" width="8" height="34" fill="#2E527A"/>
+                  <rect x="26" y="94" width="8" height="34" fill="#2E527A"/>
+                  <path d="M8 44 L40 44 L42 94 L6 94 Z" fill="#4D8B55"/>
+                  <text x="14" y="66" font-family="Fredoka, sans-serif" font-weight="700" font-size="7" fill="#EEF0C4">PIZZA</text>
+                  <text x="15" y="75" font-family="Fredoka, sans-serif" font-weight="700" font-size="7" fill="#EEF0C4">CLUB</text>
+                  <circle cx="24" cy="28" r="13" fill="#F6D0B8"/>
+                  <path d="M9 30 C9 14, 17 9, 24 9 C31 9, 39 14, 39 30 L35 22 L24 20 L13 22 Z" fill="#3B2E25"/>
+                  <path d="M19 32 Q24 37 29 32" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <img id="ai2Img" src="images/AIHARU.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="ai2Tag" class="text-[11px] font-extrabold text-leaf bg-butter px-2.5 py-0.5 rounded-full">產業論壇 · 角色 B</span>
+                <label for="ai2Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="ai2Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ai', 2)" />
+              </div>
+              <h3 data-i18n="ai2Title" class="font-display text-lg font-bold text-cocoa mt-2">Character B — HARU 設定稿</h3>
+              <p data-i18n="ai2Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                陽光開朗的少年「HARU」雙服裝設定圖，包含學院制服與綠色休閒 T-shirt 造型，與 REN 形成鮮明性格對比。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI 3: AI Short Video & Anime Classroom Scene -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[16/10] w-full rounded-[1.35rem] overflow-hidden bg-[#E7D4BE] border border-sageLight cursor-pointer" onclick="openModal('ai', 3)">
+            <div id="ai3Svg" class="w-full h-full">
+              <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="135" fill="#E8DCCB"/>
+                <rect y="135" width="320" height="65" fill="#B68B64"/>
+                <polygon points="0,12 92,34 92,135 0,152" fill="#FDE6B8"/>
+                <line x1="46" y1="23" x2="46" y2="144" stroke="#8C6D53" stroke-width="3"/>
+                <line x1="0" y1="82" x2="92" y2="88" stroke="#8C6D53" stroke-width="3"/>
+                <polygon points="0,40 92,55 190,200 20,200" fill="#FFF3D6" opacity="0.45"/>
+                <rect x="115" y="42" width="168" height="64" rx="2" fill="#2F4F44" stroke="#9C7A54" stroke-width="4"/>
+                <text x="126" y="58" font-family="Noto Sans TC, sans-serif" font-size="8" fill="#E2E8F0">明日 数学テスト</text>
+                <text x="212" y="58" font-family="Noto Sans TC, sans-serif" font-size="8" fill="#E2E8F0">文化祭 準備</text>
+                <g fill="#C99B6B" stroke="#6E4E32" stroke-width="1.2">
+                  <rect x="75" y="136" width="54" height="7" rx="1"/>
+                  <line x1="82" y1="143" x2="82" y2="182"/>
+                  <line x1="122" y1="143" x2="122" y2="182"/>
+                  <rect x="185" y="136" width="54" height="7" rx="1"/>
+                  <line x1="192" y1="143" x2="192" y2="182"/>
+                  <line x1="232" y1="143" x2="232" y2="182"/>
+                </g>
+              </svg>
+            </div>
+            <img id="ai3Img" src="images/AIbackground.jpeg" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="ai3Tag" class="text-[11px] font-extrabold text-violetDeep bg-lavenderLight px-2.5 py-0.5 rounded-full">產業論壇 · AI 短片場景</span>
+                <label for="ai3Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="ai3Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'ai', 3)" />
+              </div>
+              <h3 data-i18n="ai3Title" class="font-display text-lg font-bold text-cocoa mt-2">AI 動畫短片與日系夕陽教室場景</h3>
+              <p data-i18n="ai3Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                於黎明技術學院「產業論壇」課程生成溫暖夕陽教室背景，結合 REN 與 HARU 角色設定創作出完整 AI 短片。
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: 2D GRAPHIC ILLUSTRATION — 平面繪圖 COURSE -->
+    <!-- ========================================== -->
+    <section class="space-y-5">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-11 h-11 rounded-2xl bg-butter text-leaf flex items-center justify-center text-xl shadow-sm border-2 border-white animate-wiggle shrink-0">
+          🎨
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 data-i18n="artSectionTitle" class="font-display text-2xl font-bold text-cocoa">平面繪圖課程作品集 — 數媒一甲</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-sage text-white text-xs font-bold">2D Graphic Illustration</span>
+          </div>
+          <p data-i18n="artSectionSub" class="text-xs sm:text-sm font-semibold text-latte">
+            黎明技術學院 · 數位多媒體系（數媒一甲）平面繪圖課堂向量插畫創作
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Illustration Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- ART 1: 森系雀斑小精靈 -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[4/5] w-full rounded-[1.5rem] overflow-hidden bg-[#8EAAB0] cursor-pointer" onclick="openModal('art', 1)">
+            <div id="art1Svg" class="w-full h-full">
+              <svg viewBox="0 0 300 375" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="375" fill="#8EAAB0"/>
+                <g transform="translate(50, 88) scale(1)">
+                  <polygon points="48,68 62,18 82,58" fill="#EEF0C4"/>
+                  <polygon points="56,62 64,30 75,55" fill="#F29CB0"/>
+                  <polygon points="152,68 138,18 118,58" fill="#EEF0C4"/>
+                  <polygon points="144,62 136,30 125,55" fill="#F29CB0"/>
+                  <path d="M42 108 C38 66, 162 66, 158 108 C162 156, 134 176, 100 176 C66 176, 38 156, 42 108 Z" fill="#EEF0C4"/>
+                  <path d="M126 74 C150 86, 160 122, 150 154 C138 170, 118 174, 108 172 C112 146, 108 104, 126 74 Z" fill="#B5A689"/>
+                  <path d="M36 106 L30 96 L42 94 L35 80 L50 82 L48 64 L64 70 L66 52 L82 62 L92 46 L104 60 L118 46 L128 62 L144 54 L144 72 L160 68 L156 86 L170 88 L160 102 L168 112 L152 110 L146 94 L126 88 L100 84 L74 88 L54 94 L46 110 Z" fill="#356A36"/>
+                  <ellipse cx="76" cy="122" rx="18" ry="23" fill="#FFFFFF"/>
+                  <circle cx="80" cy="124" r="10" fill="#2E7D44"/>
+                  <circle cx="81" cy="124" r="5" fill="#182218"/>
+                  <circle cx="75" cy="117" r="3.5" fill="#FFFFFF"/>
+                  <ellipse cx="124" cy="122" rx="18" ry="23" fill="#FFFFFF"/>
+                  <circle cx="120" cy="124" r="10" fill="#2E7D44"/>
+                  <circle cx="119" cy="124" r="5" fill="#182218"/>
+                  <circle cx="115" cy="117" r="3.5" fill="#FFFFFF"/>
+                  <ellipse cx="48" cy="138" rx="13" ry="6" fill="#F4B8C1"/>
+                  <ellipse cx="152" cy="138" rx="13" ry="6" fill="#F4B8C1"/>
+                  <path d="M91 138 C91 151, 109 151, 109 138" fill="none" stroke="#2D231E" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="62" cy="151" r="2.8" fill="#1E4620"/>
+                  <circle cx="71" cy="154" r="2.8" fill="#1E4620"/>
+                  <circle cx="66" cy="161" r="2.8" fill="#1E4620"/>
+                  <circle cx="138" cy="151" r="2.8" fill="#1E4620"/>
+                  <circle cx="129" cy="154" r="2.8" fill="#1E4620"/>
+                  <circle cx="134" cy="161" r="2.8" fill="#1E4620"/>
+                </g>
+              </svg>
+            </div>
+            <img id="art1Img" src="" alt="森系雀斑小精靈" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="art1Tag" class="text-[11px] font-extrabold text-leaf bg-butter px-2.5 py-0.5 rounded-full">平面繪圖 · 作品 01</span>
+                <label for="art1Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="art1Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'art', 1)" />
+              </div>
+              <h3 data-i18n="art1Title" class="font-display text-lg font-bold text-cocoa mt-2">森系雀斑小精靈</h3>
+              <p data-i18n="art1Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                運用貝茲曲線勾勒蓬鬆綠葉髮型與圓潤臉龐，搭配莫蘭迪灰綠底色與雀斑細節，展現溫暖治癒的角色魅力。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ART 2: My Cute LeeMing 67 Bird -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[4/5] w-full rounded-[1.5rem] overflow-hidden bg-[#3C9AB8] cursor-pointer" onclick="openModal('art', 2)">
+            <div id="art2Svg" class="w-full h-full">
+              <svg viewBox="0 0 300 375" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="375" fill="#3C9AB8"/>
+                <text x="32" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#E4586E">My</text>
+                <text x="82" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">Cute</text>
+                <text x="148" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#E4586E">67</text>
+                <text x="200" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">Bird</text>
+                <text x="72" y="84" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#EFE645">LeeMing</text>
+                <g transform="translate(45, 108)">
+                  <path d="M55 130 C30 120, 22 125, 48 148 C58 156, 65 145, 62 135 Z" fill="#CFD6D9"/>
+                  <path d="M155 130 C180 120, 188 125, 162 148 C152 156, 145 145, 148 135 Z" fill="#CFD6D9"/>
+                  <ellipse cx="105" cy="148" rx="54" ry="44" fill="#F7F9FA" stroke="#2B2E30" stroke-width="1"/>
+                  <path d="M36 90 C32 45, 178 45, 174 90 C178 132, 142 138, 105 138 C68 138, 32 132, 36 90 Z" fill="#F7F9FA" stroke="#2B2E30" stroke-width="1"/>
+                  <path d="M34 72 C28 32, 85 18, 145 28 C185 34, 195 55, 165 58 C125 60, 88 50, 68 52 C68 78, 42 98, 34 72 Z" fill="#2A2B2E"/>
+                  <ellipse cx="86" cy="84" rx="15" ry="13" fill="#18191B"/>
+                  <circle cx="84" cy="80" r="6.5" fill="#FFFFFF"/>
+                  <ellipse cx="128" cy="86" rx="15" ry="13" fill="#18191B"/>
+                  <circle cx="126" cy="82" r="6.5" fill="#FFFFFF"/>
+                  <ellipse cx="66" cy="102" rx="14" ry="7" fill="#F4B8C1"/>
+                  <ellipse cx="144" cy="106" rx="14" ry="7" fill="#F4B8C1"/>
+                  <polygon points="105,104 97,111 113,111" fill="#F5E653" stroke="#2B2E30" stroke-width="1"/>
+                  <ellipse cx="90" cy="136" rx="14" ry="4" fill="#D9383A" stroke="#2B2E30" stroke-width="0.8"/>
+                  <ellipse cx="116" cy="136" rx="14" ry="4" fill="#D9383A" stroke="#2B2E30" stroke-width="0.8"/>
+                  <circle cx="103" cy="136" r="3.5" fill="#D9383A" stroke="#2B2E30" stroke-width="0.8"/>
+                  <path d="M82 188 C80 176, 98 176, 98 188 C98 194, 82 194, 82 188 Z" fill="#E8B968"/>
+                  <path d="M108 190 C106 178, 124 178, 124 190 C124 196, 108 196, 108 190 Z" fill="#E8B968"/>
+                </g>
+                <text x="150" y="346" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="13" fill="#182226">By Lin Xinyan</text>
+              </svg>
+            </div>
+            <img id="art2Img" src="" alt="My Cute LeeMing 67 Bird" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="art2Tag" class="text-[11px] font-extrabold text-skyBird bg-skyBird/15 px-2.5 py-0.5 rounded-full">平面繪圖 · 作品 02</span>
+                <label for="art2Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="art2Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'art', 2)" />
+              </div>
+              <h3 data-i18n="art2Title" class="font-display text-lg font-bold text-cocoa mt-2">My Cute LeeMing 67 Bird</h3>
+              <p data-i18n="art2Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                結合黎明技術學院「LeeMing」字體編排與原創小鳥角色，搭配紳士油頭與紅色領結，呈現活潑俏皮的海報視覺。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ART 3: 可愛農場小動物 -->
+        <article class="group bg-white rounded-[2rem] p-4 shadow-card hover:shadow-kawaii border-4 border-white transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+          <div class="relative aspect-[4/5] w-full rounded-[1.5rem] overflow-hidden bg-[#926C4E] cursor-pointer" onclick="openModal('art', 3)">
+            <div id="art3Svg" class="w-full h-full">
+              <svg viewBox="0 0 300 375" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="375" fill="#926C4E"/>
+                <g transform="translate(54, 52)">
+                  <path d="M24 38 C20 22, 32 16, 38 26 L44 16 L52 24 L60 22 L62 34 L54 40 L34 40 C28 46, 22 42, 24 38 Z" fill="#C42B28"/>
+                  <path d="M18 46 C34 32, 62 34, 72 52 C82 68, 92 72, 108 68 L124 64 L126 74 L134 76 L132 88 L124 94 C124 122, 92 142, 58 140 C26 138, 6 114, 8 82 C8 66, 12 54, 18 46 Z" fill="#FFFFFF"/>
+                  <polygon points="22,64 14,76 28,78 32,72" fill="#E3A932"/>
+                  <path d="M20 80 C16 86, 16 96, 22 96 L28 92 L34 96 C38 92, 36 82, 32 78 Z" fill="#C42B28"/>
+                  <ellipse cx="22" cy="60" rx="2" ry="3" fill="#181818"/>
+                  <ellipse cx="36" cy="60" rx="2" ry="3" fill="#181818"/>
+                  <path d="M68 92 C82 84, 108 88, 114 98 L104 106 L110 112 L100 116 L102 120 C86 128, 66 120, 66 104 Z" fill="#E3A932"/>
+                  <path d="M46 138 Q44 146 46 150" stroke="#181818" stroke-width="1.8" fill="none"/>
+                  <path d="M72 140 Q70 146 72 150" stroke="#181818" stroke-width="1.8" fill="none"/>
+                  <path d="M82 138 Q80 145 82 149" stroke="#181818" stroke-width="1.8" fill="none"/>
+                </g>
+                <g transform="translate(46, 212)">
+                  <path d="M22 46 C42 32, 98 28, 118 42 C132 54, 134 94, 124 112 C112 126, 48 128, 32 118 C16 106, 12 64, 22 46 Z" fill="#EFAEA9"/>
+                  <path d="M6 34 C4 26, 28 22, 34 30 L36 52 C28 58, 12 60, 10 54 Z" fill="#E39A94"/>
+                  <path d="M58 22 C58 14, 84 12, 88 20 L90 42 C82 48, 64 50, 60 44 Z" fill="#E39A94"/>
+                  <ellipse cx="46" cy="48" rx="3.2" ry="4.5" fill="#121212"/>
+                  <ellipse cx="58" cy="48" rx="3.2" ry="4.5" fill="#121212"/>
+                  <path d="M24 64 C32 52, 74 52, 86 64 C92 78, 86 98, 74 106 C58 112, 32 112, 24 102 C16 90, 18 74, 24 64 Z" fill="#DE8880"/>
+                  <ellipse cx="42" cy="84" rx="7" ry="15" fill="#9E483E"/>
+                  <ellipse cx="64" cy="84" rx="7" ry="15" fill="#9E483E"/>
+                  <path d="M128 68 C136 68, 136 56, 132 58 C128 60, 132 76, 140 72 C146 68, 144 56, 144 52" stroke="#121212" stroke-width="1.6" fill="none"/>
+                  <line x1="48" y1="122" x2="44" y2="134" stroke="#121212" stroke-width="2.4"/>
+                  <line x1="60" y1="123" x2="56" y2="134" stroke="#121212" stroke-width="2.4"/>
+                  <line x1="94" y1="122" x2="90" y2="132" stroke="#121212" stroke-width="2.4"/>
+                  <line x1="104" y1="120" x2="98" y2="134" stroke="#121212" stroke-width="2.4"/>
+                </g>
+              </svg>
+            </div>
+            <img id="art3Img" src="" alt="可愛農場小動物" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="pt-4 px-1 flex-1 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="art3Tag" class="text-[11px] font-extrabold text-latte bg-[#F3E5D8] px-2.5 py-0.5 rounded-full">平面繪圖 · 作品 03</span>
+                <label for="art3Upload" class="text-[11px] font-bold text-latte hover:text-cocoa cursor-pointer flex items-center gap-1 bg-cream px-2.5 py-0.5 rounded-full border border-sageLight">
+                  <span>📁</span><span data-i18n="btnSwapArt">換圖</span>
+                </label>
+                <input type="file" id="art3Upload" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'art', 3)" />
+              </div>
+              <h3 data-i18n="art3Title" class="font-display text-lg font-bold text-cocoa mt-2">可愛農場小動物</h3>
+              <p data-i18n="art3Desc" class="text-xs text-cocoa/75 leading-relaxed mt-1">
+                以無邊框色塊（Flat Vector）手法繪製呆萌小白雞與圓滾滾粉紅豬，搭配大地暖棕色背景，充滿童趣手繪質感。
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- BOTTOM STICKY / FOOTER EXPORT BAR          -->
+    <!-- ========================================== -->
+    <footer class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-kawaii border-2 border-lavenderLight flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-lavenderLight flex items-center justify-center text-xl shrink-0 border border-lavender/40">
+          💡
+        </div>
+        <div class="text-xs sm:text-sm text-cocoa/85">
+          <p data-i18n="footerTipTitle" class="font-bold text-cocoa">保存與分享小提示（照片永不破圖）：</p>
+          <p data-i18n="footerTipDesc" class="mt-0.5">你可以隨時點擊頭像或各卡片「換圖」放入自己的照片，完成後點擊右側「下載完整網頁檔」，所有照片都會內嵌進單一 HTML 檔中！</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="exportStandaloneHTML()" class="w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-2xl bg-cocoa hover:bg-[#3a2b23] text-cream font-bold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-2 shadow-md cursor-pointer">
+        <span>💾</span>
+        <span data-i18n="btnDownloadFull">下載完整網頁檔 (Save HTML)</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL FOR FULL-SCREEN PREVIEW -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-cocoa/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-white rounded-[2rem] max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-4 border-lavender relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-pinkSoft hover:bg-[#ee9ca9] text-cocoa font-black text-lg border-2 border-white shadow-md flex items-center justify-center cursor-pointer transition">
+        ✕
+      </button>
+
+      <div id="lightboxVisual" class="w-full max-h-[65vh] rounded-2xl overflow-hidden flex items-center justify-center bg-cream mx-auto">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="mt-4 text-center space-y-1">
+        <span id="lightboxTag" class="inline-block px-3 py-0.5 rounded-full bg-lavenderLight text-violetDeep text-xs font-bold">Tag</span>
+        <h3 id="lightboxTitle" class="font-display text-xl font-bold text-cocoa">Title</h3>
+        <p id="lightboxDesc" class="text-xs sm:text-sm text-cocoa/80">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. COMPLETE 3-LANGUAGE DICTIONARY (zh / th / en)
+    // ==========================================
+    const TRANSLATIONS = {
+      zh: {
+        topSchool: '黎明技術學院 · 數位多媒體系',
+        topClass: '數媒一甲 · Digital Multimedia Design',
+        btnDownloadShort: '下載網頁檔',
+        btnDownloadFull: '下載完整網頁檔 (Save HTML)',
+        cardBadge: '數媒一甲 · 穿搭、微電影與AI創作',
+        avatarPlaceholderSub: '點擊放上自拍照',
+        btnChangeAvatar: '換成我的照片 / เปลี่ยนรูปโปรไฟล์',
+        tagFashion: '👗 熱愛穿搭 · OOTD Styling',
+        tagFilm: '🎬 微電影與 AI 短片 · Film & AI',
+        tagArt: '🎨 平面繪圖 · 2D Illustration',
+        schoolFull: '黎明技術學院 · 數位多媒體系（數媒一甲）',
+        aboutBadge: 'About Me · 關於我',
+        bioText: '哈囉！我是就讀於黎明技術學院 數位多媒體系（數媒一甲）的林欣妍（Lalana）💜。我平時超愛研究日常穿搭（OOTD），在泰國高中時期的興趣是執導與拍攝微電影；來到台灣讀大學後，除了在「平面繪圖」課堂創作插畫，也在「產業論壇」課程中設計原創動漫角色（REN & HARU）並製作 AI 動畫短片 ✨',
+        labelDept: '系所班級 · Department',
+        valueDept: '黎明技術學院 · 數位多媒體系（數媒一甲）',
+        deptCopyValue: '黎明技術學院 數位多媒體系（數媒一甲）- 林欣妍',
+        btnCopy: '複製',
+        btnSwapOutfit: '換圖 / ใส่รูปชุด',
+        btnSwapArt: '換圖',
+
+        // Section 1: OOTD
+        fashionSectionTitle: '日常穿搭風格誌',
+        fashionSectionSub: '記錄我平時最愛的甜酷街頭、針織層次與日系復古穿搭（點擊卡片上的「換圖 / ใส่รูปชุด」可放上你的實穿照片！）',
+        ootd1Title: '甜酷紫羅蘭街頭風',
+        ootd1Desc: '紫色針織背心搭配高腰牛仔寬褲，戴上黑色棒球帽與復古墨鏡，展現率性又有態度的 Y2K 街頭感。',
+        ootd2Title: '森系條紋針織格紋搭',
+        ootd2Desc: '綠黑條紋連帽針織外套搭配深藍格紋短裙與復古瑪莉珍鞋，層次感十足又帶點俏皮日系氛圍。',
+        ootd3Title: '個性黑白裙褲疊穿風',
+        ootd3Desc: '暗黑印花短袖搭配黑白條紋百褶裙疊穿在牛仔褲外，打造前衛又帥氣的個性街頭層次比例。',
+        ootd4Title: '日系格紋蝴蝶結甜美風',
+        ootd4Desc: '黑白格紋蝴蝶結吊帶上衣搭配圓點長裙，穿出溫柔又俏皮的日系田園少女感。',
+
+        // Section 2: High School Short Films
+        filmSectionTitle: '高中短片創作 — 泰國時期',
+        filmSectionSub: '在泰國就讀高中時的課餘興趣是拍攝微電影短片，曾擔任導演與編劇創作青春故事',
+        film1Tag: 'NKNITADECLUB · 導演 / 編劇',
+        film1Title: 'HOPE เพียงได้พบ...เธออีกครั้ง (2024)',
+        film1Desc: '由 Lalana Damrongkitudom 擔任導演與編劇（NKNITADECLUB 出品），以懷舊雜貨店與西瓜冰棒訴說重逢與青春心願。',
+        film2Tag: 'Student 5.6 Team · 奇幻友情',
+        film2Title: 'Eternal Film · 永恆的友情火焰',
+        film2Desc: '「We\'ll Be Friends Like Eternal Flames」——與高中團隊 Student 5.6 共同打造的奇幻友情微電影，記錄泰國校園籃球場下的青春羈絆。',
+
+        // Section 3: AI Video & Character Design
+        aiSectionTitle: 'AI 角色設計與短片創作 — 產業論壇',
+        aiSectionSub: '來到台灣就讀黎明技術學院後，於「產業論壇」課堂設計原創動漫角色設定稿並製作 AI 動畫短片',
+        ai1Tag: '產業論壇 · 角色 A',
+        ai1Title: 'Character A — REN 設定稿',
+        ai1Desc: '冷靜優雅的貴族學院少爺「REN」角色設定圖，包含金髮及肩造型、深藍西裝背心與多角度表情細節。',
+        ai2Tag: '產業論壇 · 角色 B',
+        ai2Title: 'Character B — HARU 設定稿',
+        ai2Desc: '陽光開朗的少年「HARU」雙服裝設定圖，包含學院制服與綠色休閒 T-shirt 造型，與 REN 形成鮮明性格對比。',
+        ai3Tag: '產業論壇 · AI 短片場景',
+        ai3Title: 'AI 動畫短片與日系夕陽教室場景',
+        ai3Desc: '於黎明技術學院「產業論壇」課程生成溫暖夕陽教室背景，結合 REN 與 HARU 角色設定創作出完整 AI 短片。',
+
+        // Section 4: 2D Graphic Illustration
+        artSectionTitle: '平面繪圖課程作品集 — 數媒一甲',
+        artSectionSub: '黎明技術學院 · 數位多媒體系（數媒一甲）平面繪圖課堂向量插畫創作',
+        art1Tag: '平面繪圖 · 作品 01',
+        art1Title: '森系雀斑小精靈',
+        art1Desc: '運用貝茲曲線勾勒蓬鬆綠葉髮型與圓潤臉龐，搭配莫蘭迪灰綠底色與雀斑細節，展現溫暖治癒的角色魅力。',
+        art2Tag: '平面繪圖 · 作品 02',
+        art2Title: 'My Cute LeeMing 67 Bird',
+        art2Desc: '結合黎明技術學院「LeeMing」字體編排與原創小鳥角色，搭配紳士油頭與紅色領結，呈現活潑俏皮的海報視覺。',
+        art3Tag: '平面繪圖 · 作品 03',
+        art3Title: '可愛農場小動物',
+        art3Desc: '以無邊框色塊（Flat Vector）手法繪製呆萌小白雞與圓滾滾粉紅豬，搭配大地暖棕色背景，充滿童趣手繪質感。',
+
+        // Footer & Toasts
+        footerTipTitle: '保存與分享小提示（照片永不破圖）：',
+        footerTipDesc: '你可以隨時點擊頭像或各卡片「換圖」放入自己的照片，完成後點擊右側「下載完整網頁檔」，所有照片都會內嵌進單一 HTML 檔中！',
+        igCopied: '已複製 Instagram 帳號：weilnak',
+        lineCopied: '已複製 LINE ID：weilweil_',
+        deptCopied: '已複製系所班級資訊！',
+        avatarUpdated: '已成功放上你的個人照片！',
+        imageUpdated: '已成功更新圖片！',
+        exportSuccess: '已下載完整網頁檔！所有照片皆已內嵌保存 ✨',
+        langSwitched: '已切換為繁體中文'
+      },
+
+      th: {
+        topSchool: 'สถาบันเทคโนโลยีหลีหมิง · สาขามัลติมีเดียดีไซน์',
+        topClass: '數位多媒體系 (數媒一甲) · ปี 1 ห้อง A',
+        btnDownloadShort: 'ดาวน์โหลดเว็บ',
+        btnDownloadFull: 'ดาวน์โหลดไฟล์เว็บ (Save HTML)',
+        cardBadge: '數媒一甲 · แฟชั่น หนังสั้น & คลิป AI',
+        avatarPlaceholderSub: 'คลิกเพื่อใส่รูปตัวเอง',
+        btnChangeAvatar: 'เปลี่ยนรูปโปรไฟล์ / 換成我的照片',
+        tagFashion: '👗 ชอบแต่งตัว · OOTD Styling',
+        tagFilm: '🎬 หนังสั้น & คลิป AI · Film & AI',
+        tagArt: '🎨 วาดภาพกราฟิก · 平面繪圖',
+        schoolFull: 'สถาบันเทคโนโลยีหลีหมิง · สาขามัลติมีเดียดีไซน์ (數媒一甲)',
+        aboutBadge: 'About Me · แนะนำตัว',
+        bioText: 'สวัสดีค่ะ! ฉันชื่อ หลิน ซินเหยียน / ลลนา (Lin Xinyan · Lalana) 💜 เรียนอยู่คณะ 數位多媒體系 (數媒一甲) ที่สถาบันเทคโนโลยีหลีหมิง (黎明技術學院) ฉันชอบการแต่งตัวมิกซ์แอนด์แมตช์ (OOTD) มาก ตอนเรียน ม.ปลาย ที่ไทยมีงานอดิเรกคือการกำกับและทำหนังสั้น พอมาเรียนต่อที่ไต้หวันก็ได้เรียนวาดภาพในวิชา 平面繪圖 และออกแบบตัวละครอนิเมะ (REN & HARU) พร้อมทำคลิปสั้นจาก AI ในวิชา 產業論壇 ค่ะ ✨',
+        labelDept: 'คณะและห้องเรียน · Department',
+        valueDept: '黎明技術學院 · 數位多媒體系 (數媒一甲)',
+        deptCopyValue: '黎明技術學院 數位多媒體系 (數媒一甲) - Lin Xinyan (Lalana)',
+        btnCopy: 'คัดลอก',
+        btnSwapOutfit: 'ใส่รูปชุด',
+        btnSwapArt: 'เปลี่ยนรูป',
+
+        // Section 1: OOTD
+        fashionSectionTitle: 'สไตล์การแต่งตัวของฉัน',
+        fashionSectionSub: 'รวมลุคการแต่งตัวโปรด ทั้งแนวสตรีท Y2K ไหมพรมเลเยอร์ และสไตล์ญี่ปุ่น (กดปุ่ม "ใส่รูปชุด" เพื่ออัปโหลดรูปจริงของคุณได้เลย!)',
+        ootd1Title: 'ลุคสตรีทสีม่วง Y2K สุดชิค',
+        ootd1Desc: 'เสื้อกล้ามไหมพรมสีม่วงแมตช์กับกางเกงยีนส์ทรงหลวม ใส่หมวกแก๊ปและแว่นกันแดดสีดำ ให้ลุคสตรีทเท่ปนหวาน',
+        ootd2Title: 'ลุคเสื้อฮู้ดไหมพรมลายทาง & กระโปรงสก็อต',
+        ootd2Desc: 'เสื้อคลุมไหมพรมมีฮู้ดลายทางเขียว-ดำ จับคู่กับกระโปรงสั้นลายสก็อตและรองเท้าแมรี่เจน สไตล์ญี่ปุ่นสุดน่ารัก',
+        ootd3Title: 'ลุคเลเยอร์กระโปรงพลีททับกางเกงยีนส์',
+        ootd3Desc: 'เสื้อยืดลายกราฟิกสีดำแมตช์กับกระโปรงพลีทลายทางขาว-ดำใส่ทับกางเกงยีนส์ สร้างเลเยอร์แฟชั่นสุดยูนีค',
+        ootd4Title: 'ลุคสาวหวานลายสก็อตผูกโบว์',
+        ootd4Desc: 'เสื้อสายเดี่ยวลายสก็อตขาว-ดำแต่งโบว์น่ารัก คู่กับกระโปรงยาวลายจุด ให้ความรู้สึกสดใสอ่อนหวานสไตล์ญี่ปุ่น',
+
+        // Section 2: High School Short Films
+        filmSectionTitle: 'ผลงานหนังสั้นสมัย ม.ปลาย ที่ไทย',
+        filmSectionSub: 'งานอดิเรกช่วงเรียนมัธยมปลายที่ประเทศไทย คือการเขียนบทและกำกับหนังสั้นวัยรุ่น',
+        film1Tag: 'NKNITADECLUB · ผู้กำกับ & เขียนบท',
+        film1Title: 'HOPE เพียงได้พบ...เธออีกครั้ง (2024)',
+        film1Desc: 'หนังสั้นแนวอบอุ่นย้อนยุค กำกับและเขียนบทโดย Lalana Damrongkitudom (NKNITADECLUB) เล่าเรื่องราวการกลับมาพบกันอีกครั้ง',
+        film2Tag: 'Student 5.6 Team · ดราม่ามิตรภาพ',
+        film2Title: 'Eternal Film · มิตรภาพชั่วนิรันดร์',
+        film2Desc: '"We\'ll Be Friends Like Eternal Flames" หนังสั้นแนวไซไฟ-ดราม่ามิตรภาพในรั้วโรงเรียน ร่วมสร้างสรรค์กับทีม Student 5.6',
+
+        // Section 3: AI Video & Character Design
+        aiSectionTitle: 'ออกแบบตัวละครและทำคลิปสั้น AI — วิชา 產業論壇',
+        aiSectionSub: 'ผลงานตอนมาเรียนที่ไต้หวันในคาบวิชา 產業論壇 ได้ออกแบบตัวละครอนิเมะต้นฉบับและสร้างคลิปสั้นด้วย AI',
+        ai1Tag: 'วิชา 產業論壇 · ตัวละคร A',
+        ai1Title: 'Character A — REN (แผ่นออกแบบตัวละคร)',
+        ai1Desc: 'ออกแบบตัวละครคุณชายมาดนิ่ง "REN" ผมบลอนด์ประบ่าในชุดสูทกั๊กลายสก็อต พร้อมรายละเอียดสีหน้าและมุมมองต่างๆ',
+        ai2Tag: 'วิชา 產業論壇 · ตัวละคร B',
+        ai2Title: 'Character B — HARU (แผ่นออกแบบตัวละคร)',
+        ai2Desc: 'ออกแบบตัวละครหนุ่มสดใสร่าเริง "HARU" ทั้งในชุดเครื่องแบบนักเรียนและเสื้อยืดลำลองสีเขียว คู่หูของ REN',
+        ai3Tag: 'วิชา 產業論壇 · ฉากและคลิปสั้น AI',
+        ai3Title: 'ฉากห้องเรียนยามเย็น & คลิปสั้นจาก AI',
+        ai3Desc: 'สร้างฉากห้องเรียนอนิเมะญี่ปุ่นแสงอาทิตย์ตกดิน และนำตัวละคร REN กับ HARU มาสร้างเป็นเรื่องราวคลิปสั้นด้วย AI',
+
+        // Section 4: 2D Graphic Illustration
+        artSectionTitle: 'ผลงานวาดภาพกราฟิก — วิชา 平面繪圖',
+        artSectionSub: 'ผลงานออกแบบภาพประกอบเวกเตอร์ในคาบเรียน 平面繪圖 คณะ 數位多媒體系 (數媒一甲) สถาบันเทคโนโลยีหลีหมิง',
+        art1Tag: 'วิชา 平面繪圖 · ผลงาน 01',
+        art1Title: 'ภูตน้อยผมเขียวตกกระ (森系雀斑小精靈)',
+        art1Desc: 'วาดคาแรคเตอร์สุดน่ารักด้วยเส้นโค้งเวกเตอร์ โทนสีเขียวละมุนตาพร้อมแก้มชมพูและจุดกระเล็กๆ ดูอบอุ่น',
+        art2Tag: 'วิชา 平面繪圖 · ผลงาน 02',
+        art2Title: 'My Cute LeeMing 67 Bird',
+        art2Desc: 'ออกแบบโปสเตอร์มาสคอตเจ้านกน้อยผูกหูกระต่ายสีแดง คู่กับตัวอักษร LeeMing สุดสดใส',
+        art3Tag: 'วิชา 平面繪圖 · ผลงาน 03',
+        art3Title: 'สัตว์น้อยในฟาร์มสุดน่ารัก',
+        art3Desc: 'ภาพประกอบสไตล์ Flat Vector รูปแม่ไก่สีขาวและลูกหมูสีชมพูบนพื้นหลังสีน้ำตาลอบอุ่น',
+
+        // Footer & Toasts
+        footerTipTitle: 'เคล็ดลับการบันทึกไฟล์ (รูปไม่หายแน่นอน):',
+        footerTipDesc: 'คุณสามารถกดเปลี่ยนรูปโปรไฟล์และอัปโหลดรูปชุด/ผลงานของตัวเองได้ทุกช่อง จากนั้นกดปุ่ม "ดาวน์โหลดไฟล์เว็บ" ด้านขวา เพื่อเซฟเป็นไฟล์ HTML ที่มีรูปฝังอยู่ข้างในครบทั้งหมด!',
+        igCopied: 'คัดลอก Instagram: weilnak เรียบร้อย!',
+        lineCopied: 'คัดลอก LINE ID: weilweil_ เรียบร้อย!',
+        deptCopied: 'คัดลอกข้อมูลคณะและห้องเรียนเรียบร้อย!',
+        avatarUpdated: 'เปลี่ยนรูปโปรไฟล์ของคุณเรียบร้อยแล้ว!',
+        imageUpdated: 'อัปโหลดรูปภาพเรียบร้อยแล้ว!',
+        exportSuccess: 'ดาวน์โหลดไฟล์ HTML เรียบร้อย! รูปทั้งหมดถูกบันทึกไว้ในไฟล์แล้ว ✨',
+        langSwitched: 'เปลี่ยนเป็นภาษาไทยเรียบร้อยแล้ว'
+      },
+
+      en: {
+        topSchool: 'Lee-Ming Institute of Technology · Digital Multimedia Design',
+        topClass: 'Freshman Class A (數媒一甲) · Portfolio',
+        btnDownloadShort: 'Save HTML',
+        btnDownloadFull: 'Download Standalone HTML',
+        cardBadge: '數媒一甲 · OOTD, Film & AI Creator',
+        avatarPlaceholderSub: 'Click to upload selfie',
+        btnChangeAvatar: 'Upload My Photo / 換成我的照片',
+        tagFashion: '👗 OOTD Styling · Fashion Lover',
+        tagFilm: '🎬 Short Films & AI Video',
+        tagArt: '🎨 2D Graphic Illustration',
+        schoolFull: 'Lee-Ming Institute of Technology · Dept. of Digital Multimedia Design (數媒一甲)',
+        aboutBadge: 'About Me',
+        bioText: 'Hi! I am Lin Xinyan (Lalana) 💜, a freshman in the Department of Digital Multimedia Design (數媒一甲) at Lee-Ming Institute of Technology in Taiwan. I love curating daily OOTD outfits! Back in high school in Thailand, my favorite hobby was directing and writing short films. Now studying in Taiwan, I create 2D vector illustrations and design original anime characters (REN & HARU) for AI short videos in my Industry Forum (產業論壇) class ✨',
+        labelDept: 'Department & Class',
+        valueDept: 'Lee-Ming Tech · Digital Multimedia Design (數媒一甲)',
+        deptCopyValue: 'Lee-Ming Institute of Technology - Digital Multimedia Design (數媒一甲) - Lin Xinyan',
+        btnCopy: 'Copy',
+        btnSwapOutfit: 'Upload Photo',
+        btnSwapArt: 'Replace',
+
+        // Section 1: OOTD
+        fashionSectionTitle: 'My OOTD Lookbook',
+        fashionSectionSub: 'Showcasing my favorite daily outfits—from Y2K street style to cozy layered knits (click "Upload Photo" on any card to add your real outfit photos!)',
+        ootd1Title: 'Purple Y2K Street Style',
+        ootd1Desc: 'Purple ribbed knit tank top paired with wide-leg jeans, black cap, and retro sunglasses for an effortless Y2K street vibe.',
+        ootd2Title: 'Striped Hoodie & Plaid Skirt',
+        ootd2Desc: 'Green-and-black striped knit hoodie layered with a navy plaid mini skirt and Mary Jane shoes for a playful Japanese street look.',
+        ootd3Title: 'Skirt-Over-Jeans Layering',
+        ootd3Desc: 'Dark graphic tee styled with a black-and-white striped pleated skirt layered over denim jeans for a bold silhouette.',
+        ootd4Title: 'Sweet Cottagecore Plaid & Bow',
+        ootd4Desc: 'Black-and-white gingham bow camisole paired with a polka-dot maxi skirt for a soft, charming cottagecore aesthetic.',
+
+        // Section 2: High School Short Films
+        filmSectionTitle: 'High School Short Films — Thailand',
+        filmSectionSub: 'My high school passion in Thailand was writing and directing youth short films',
+        film1Tag: 'NKNITADECLUB · Director & Writer',
+        film1Title: 'HOPE เพียงได้พบ...เธออีกครั้ง (2024)',
+        film1Desc: 'Written & directed by Lalana Damrongkitudom (NKNITADECLUB), a nostalgic story set in a local Thai shop about reunion and cherished memories.',
+        film2Tag: 'Student 5.6 Team · Sci-Fi Friendship',
+        film2Title: 'Eternal Film · Eternal Flames',
+        film2Desc: '"We\'ll Be Friends Like Eternal Flames" — A sci-fi and friendship drama produced with Student 5.6 Team, capturing schoolyard bonds.',
+
+        // Section 3: AI Video & Character Design
+        aiSectionTitle: 'AI Video & Character Design — 產業論壇 Course',
+        aiSectionSub: 'Created in Taiwan during the Industry Forum (產業論壇) course at Lee-Ming Institute of Technology',
+        ai1Tag: '產業論壇 · Character A',
+        ai1Title: 'Character A — REN Design Sheet',
+        ai1Desc: 'Original character sheet for "REN", a stoic young master with shoulder-length blonde hair, tailored blazer, and checkered vest.',
+        ai2Tag: '產業論壇 · Character B',
+        ai2Title: 'Character B — HARU Design Sheet',
+        ai2Desc: 'Dual-outfit character sheet for "HARU", featuring both school uniform and green casual tee to contrast with REN.',
+        ai3Tag: '產業論壇 · AI Short Video Scene',
+        ai3Title: 'AI Short Video & Sunset Classroom Scene',
+        ai3Desc: 'AI-generated Japanese anime sunset classroom background integrated with REN and HARU to produce an AI animated short clip.',
+
+        // Section 4: 2D Graphic Illustration
+        artSectionTitle: '2D Graphic Illustration — 平面繪圖 Course',
+        artSectionSub: 'Vector illustration assignments from Lee-Ming Institute of Technology (數媒一甲)',
+        art1Tag: '平面繪圖 · Work 01',
+        art1Title: 'Forest Freckle Sprite',
+        art1Desc: 'Bezier curve character portrait featuring leafy green hair, rosy cheeks, and freckles over a soothing sage-gray backdrop.',
+        art2Tag: '平面繪圖 · Work 02',
+        art2Title: 'My Cute LeeMing 67 Bird',
+        art2Desc: 'Original mascot poster combining custom "LeeMing" typography with a dapper little bird wearing a red bowtie.',
+        art3Tag: '平面繪圖 · Work 03',
+        art3Title: 'Cute Farm Animals',
+        art3Desc: 'Flat-vector illustration of a fluffy white chicken and a chubby pink pig set against a warm earthy brown background.',
+
+        // Footer & Toasts
+        footerTipTitle: 'Save & Share Tip (Images Never Break):',
+        footerTipDesc: 'Upload your own selfie, OOTD photos, and artwork anytime, then click "Download Standalone HTML" on the right to save a single self-contained file!',
+        igCopied: 'Copied Instagram: weilnak',
+        lineCopied: 'Copied LINE ID: weilweil_',
+        deptCopied: 'Copied department & class info!',
+        avatarUpdated: 'Profile photo updated successfully!',
+        imageUpdated: 'Card image updated successfully!',
+        exportSuccess: 'Standalone HTML downloaded with all your photos embedded! ✨',
+        langSwitched: 'Switched to English'
+      }
+    };
+
+    let currentLang = 'zh';
+
+    function getTranslation(key) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.zh;
+      return dict[key] || TRANSLATIONS.zh[key] || '';
+    }
+
+    // ==========================================
+    // 2. WORKING 3-LANGUAGE SWITCHER
+    // ==========================================
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+      // Update active button styling
+      const buttons = document.querySelectorAll('.lang-btn');
+      buttons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-lang') === lang;
+        if (isSelected) {
+          btn.classList.add('bg-violetDeep', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-cocoa/80', 'hover:text-cocoa');
+        } else {
+          btn.classList.remove('bg-violetDeep', 'text-white', 'shadow-xs');
+          btn.classList.add('text-cocoa/80', 'hover:text-cocoa');
+        }
+      });
+
+      // Translate every element with data-i18n
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const translatedText = getTranslation(key);
+        if (translatedText) {
+          el.textContent = translatedText;
+        }
+      });
+
+      showToast(getTranslation('langSwitched'), '🌐');
+    }
+
+    // ==========================================
+    // 3. PROFILE SELFIE & CARD IMAGE UPLOADS
+    // ==========================================
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgEl = document.getElementById('customAvatarImg');
+        const placeholderEl = document.getElementById('defaultAvatarPlaceholder');
+        if (imgEl && placeholderEl) {
+          imgEl.src = e.target.result;
+          imgEl.classList.remove('hidden');
+          placeholderEl.classList.add('hidden');
+          showToast(getTranslation('avatarUpdated'), '📸');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUpload(event, category, index) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgEl = document.getElementById(`${category}${index}Img`);
+        const svgEl = document.getElementById(`${category}${index}Svg`);
+        if (imgEl && svgEl) {
+          imgEl.src = e.target.result;
+          imgEl.classList.remove('hidden');
+          svgEl.classList.add('hidden');
+          showToast(getTranslation('imageUpdated'), '✨');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==========================================
+    // 4. LIGHTBOX MODAL PREVIEW
+    // ==========================================
+    function openModal(category, index) {
+      const modal = document.getElementById('lightboxModal');
+      const visualContainer = document.getElementById('lightboxVisual');
+      const tagEl = document.getElementById('lightboxTag');
+      const titleEl = document.getElementById('lightboxTitle');
+      const descEl = document.getElementById('lightboxDesc');
+
+      const imgEl = document.getElementById(`${category}${index}Img`);
+      const svgEl = document.getElementById(`${category}${index}Svg`);
+
+      visualContainer.innerHTML = '';
+
+      if (imgEl && !imgEl.classList.contains('hidden') && imgEl.src) {
+        const clonedImg = document.createElement('img');
+        clonedImg.src = imgEl.src;
+        clonedImg.className = 'max-h-[62vh] w-auto object-contain rounded-xl';
+        visualContainer.appendChild(clonedImg);
+      } else if (svgEl) {
+        const clonedSvg = svgEl.cloneNode(true);
+        clonedSvg.className = 'w-full max-w-sm max-h-[60vh] mx-auto';
+        visualContainer.appendChild(clonedSvg);
+      }
+
+      // Resolve title, tag, and description in active language
+      let tagText = '';
+      if (category === 'ootd') {
+        const ootdBadges = ['Y2K Street', 'Fairy Grunge', 'Skirt × Jeans', 'Sweet Cottagecore'];
+        tagText = ootdBadges[index - 1] || 'OOTD';
+      } else {
+        tagText = getTranslation(`${category}${index}Tag`);
+      }
+
+      tagEl.textContent = tagText;
+      titleEl.textContent = getTranslation(`${category}${index}Title`);
+      descEl.textContent = getTranslation(`${category}${index}Desc`);
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightboxModal') {
+        document.getElementById('lightboxModal').classList.add('hidden');
+      }
+    }
+
+    // ==========================================
+    // 5. CLIPBOARD COPY & TOAST NOTIFICATION
+    // ==========================================
+    let toastTimer = null;
+
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastText.textContent = message;
+      toastIcon.textContent = icon;
+
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 2600);
+    }
+
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, '📋');
+      } catch (err) {
+        showToast(text, '📋');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // ==========================================
+    // 6. EXPORT STANDALONE HTML (WITH EMBEDDED PHOTOS)
+    // ==========================================
+    function exportStandaloneHTML() {
+      // Ensure modal and toast are hidden in exported snapshot
+      const modal = document.getElementById('lightboxModal');
+      if (modal) modal.classList.add('hidden');
+
+      const docClone = document.documentElement.cloneNode(true);
+      const clonedToast = docClone.querySelector('#toast');
+      if (clonedToast) {
+        clonedToast.classList.add('opacity-0', '-translate-y-4');
+        clonedToast.classList.remove('opacity-100', 'translate-y-0');
+      }
+
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'LinXinyan_Portfolio_數媒一甲.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(getTranslation('exportSuccess'), '💾');
+    }
+
+    // Initialize default language cleanly on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage('zh');
+    });
+  </script>
+</body>
+</html>
